@@ -1,0 +1,86 @@
+{
+  "periods": {
+    "2026-09-30": {
+      "earnings": {
+        "date": "2026-10-21",
+        "accession": "0001628280-26-066738",
+        "url": "https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results",
+        "timing": "after_close"
+      },
+      "delivery": {
+        "date": "2026-10-02",
+        "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+        "actual": 486532
+      },
+      "consensus": [
+        {
+          "metric": "revenue_musd",
+          "date": "2026-10-19",
+          "value": 28341,
+          "url": "https://ir.tesla.com/press-release/earnings-consensus-third-quarter-2026"
+        },
+        {
+          "metric": "eps_gaap_diluted",
+          "date": "2026-10-19",
+          "value": 0.23,
+          "url": "https://ir.tesla.com/press-release/earnings-consensus-third-quarter-2026"
+        },
+        {
+          "metric": "deliveries",
+          "date": "2026-09-29",
+          "value": 461974,
+          "url": "https://ir.tesla.com/press-release/delivery-consensus-third-quarter-2026"
+        }
+      ],
+      "baseline": {
+        "auto_revenue": 20560,
+        "energy_revenue": 2881,
+        "services_revenue": 4605,
+        "operating_cash_flow": 6263,
+        "capex": 4732,
+        "eps_gaap_diluted": 0.22,
+        "operating_margin": 0.02560079868786993,
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm"
+      },
+      "policy": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/R19.htm",
+        "section": "Commitments and Contingencies → Tariffs",
+        "energy_cost_refund": 526,
+        "auto_cost_refund": 260,
+        "customer_refund": 339
+      }
+    }
+  },
+  "assumptions": {
+    "reason": "공시 기준 대비 판매량·가격·에너지 매출·설비투자 변화의 영향을 보기 위한 예시 가정",
+    "scenarios": {
+      "down": {
+        "units": -0.05,
+        "auto_revenue_per_delivery": -0.03,
+        "energy": -0.1,
+        "services": 0,
+        "margin_pp": -1,
+        "operating_cash_flow": -0.1,
+        "capex": 0.1
+      },
+      "base": {
+        "units": 0,
+        "auto_revenue_per_delivery": 0,
+        "energy": 0,
+        "services": 0,
+        "margin_pp": 0,
+        "operating_cash_flow": 0,
+        "capex": 0
+      },
+      "up": {
+        "units": 0.05,
+        "auto_revenue_per_delivery": 0.03,
+        "energy": 0.1,
+        "services": 0,
+        "margin_pp": 1,
+        "operating_cash_flow": 0.1,
+        "capex": 0
+      }
+    }
+  }
+}

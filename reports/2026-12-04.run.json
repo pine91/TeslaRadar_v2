@@ -1,0 +1,20 @@
+{
+  "date_kst": "2026-12-04",
+  "status": "partial",
+  "elapsed_seconds": 232.88,
+  "price_symbols": [
+    "TSLA",
+    "^IXIC",
+    "^GSPC"
+  ],
+  "sec_period": "2026-09-30",
+  "news_items": 28,
+  "ranked_sources": 18,
+  "warnings": [
+    "출처 ID 확인 실패"
+  ],
+  "reports": [
+    "2026-12-04.md",
+    "2026-12-04.en.md"
+  ]
+}

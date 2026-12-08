@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+adapters/
+
+.env.*
+tmp/
+output/

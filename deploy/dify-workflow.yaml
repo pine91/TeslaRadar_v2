@@ -1,0 +1,274 @@
+{
+  "app": {
+    "name": "TeslaRadar",
+    "mode": "workflow",
+    "description": "정책 및 TSLA 일일 리서치",
+    "icon": "📈",
+    "icon_background": "#E4F2FF",
+    "use_icon_as_answer_icon": false
+  },
+  "kind": "app",
+  "version": "0.3.0",
+  "dependencies": [],
+  "workflow": {
+    "conversation_variables": [],
+    "environment_variables": [
+      {
+        "name": "RADAR_URL",
+        "id": "RADAR_URL",
+        "selector": [
+          "RADAR_URL"
+        ],
+        "value": "http://host.docker.internal:8180",
+        "value_type": "string",
+        "description": ""
+      },
+      {
+        "name": "RADAR_TOKEN",
+        "id": "RADAR_TOKEN",
+        "selector": [
+          "RADAR_TOKEN"
+        ],
+        "value": "",
+        "value_type": "secret",
+        "description": ""
+      }
+    ],
+    "features": {
+      "file_upload": {
+        "enabled": false
+      },
+      "opening_statement": "",
+      "retriever_resource": {
+        "enabled": false
+      },
+      "sensitive_word_avoidance": {
+        "enabled": false
+      },
+      "speech_to_text": {
+        "enabled": false
+      },
+      "suggested_questions": [],
+      "suggested_questions_after_answer": {
+        "enabled": false
+      },
+      "text_to_speech": {
+        "enabled": false
+      }
+    },
+    "graph": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "nodes": [
+        {
+          "id": "1700000000001",
+          "type": "custom",
+          "position": {
+            "x": 0,
+            "y": 230
+          },
+          "positionAbsolute": {
+            "x": 0,
+            "y": 230
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "start",
+            "title": "시작",
+            "desc": "",
+            "selected": false,
+            "variables": []
+          }
+        },
+        {
+          "id": "1700000000002",
+          "type": "custom",
+          "position": {
+            "x": 300,
+            "y": 230
+          },
+          "positionAbsolute": {
+            "x": 300,
+            "y": 230
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "http-request",
+            "title": "TeslaRadar 실행",
+            "desc": "",
+            "selected": false,
+            "method": "post",
+            "url": "{{#env.RADAR_URL#}}/run",
+            "authorization": {
+              "type": "no-auth"
+            },
+            "headers": "Authorization:Bearer {{#env.RADAR_TOKEN#}}",
+            "params": "",
+            "body": {
+              "type": "none",
+              "data": []
+            },
+            "ssl_verify": true,
+            "timeout": {
+              "connect": 10,
+              "read": 600,
+              "write": 10,
+              "max_connect_timeout": 0,
+              "max_read_timeout": 0,
+              "max_write_timeout": 0
+            },
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 100
+            }
+          }
+        },
+        {
+          "id": "1700000000003",
+          "type": "custom",
+          "position": {
+            "x": 600,
+            "y": 230
+          },
+          "positionAbsolute": {
+            "x": 600,
+            "y": 230
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "code",
+            "title": "보고서 추출",
+            "desc": "",
+            "selected": false,
+            "code_language": "python3",
+            "variables": [
+              {
+                "variable": "body",
+                "value_selector": [
+                  "1700000000002",
+                  "body"
+                ]
+              },
+              {
+                "variable": "status",
+                "value_selector": [
+                  "1700000000002",
+                  "status_code"
+                ]
+              }
+            ],
+            "outputs": {
+              "report": {
+                "type": "string",
+                "children": null
+              },
+              "path": {
+                "type": "string",
+                "children": null
+              }
+            },
+            "code": "import json\n\ndef main(body: str, status: int) -> dict:\n    if status != 200:\n        raise ValueError(f'TeslaRadar HTTP {status}')\n    data = json.loads(body)\n    return {'report': data['report'], 'path': data['path']}"
+          }
+        },
+        {
+          "id": "1700000000004",
+          "type": "custom",
+          "position": {
+            "x": 900,
+            "y": 230
+          },
+          "positionAbsolute": {
+            "x": 900,
+            "y": 230
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "end",
+            "title": "보고서",
+            "desc": "",
+            "selected": false,
+            "outputs": [
+              {
+                "variable": "report",
+                "value_selector": [
+                  "1700000000003",
+                  "report"
+                ]
+              },
+              {
+                "variable": "path",
+                "value_selector": [
+                  "1700000000003",
+                  "path"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1700000000001-1700000000002",
+          "source": "1700000000001",
+          "target": "1700000000002",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "start",
+            "targetType": "http-request",
+            "isInLoop": false,
+            "isInIteration": false
+          },
+          "zIndex": 0
+        },
+        {
+          "id": "1700000000002-1700000000003",
+          "source": "1700000000002",
+          "target": "1700000000003",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "code",
+            "isInLoop": false,
+            "isInIteration": false
+          },
+          "zIndex": 0
+        },
+        {
+          "id": "1700000000003-1700000000004",
+          "source": "1700000000003",
+          "target": "1700000000004",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "end",
+            "isInLoop": false,
+            "isInIteration": false
+          },
+          "zIndex": 0
+        }
+      ]
+    }
+  }
+}

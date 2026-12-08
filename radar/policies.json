@@ -1,0 +1,34 @@
+[
+  {
+    "category": "미국 정부 · 기존 제도",
+    "title": "Federal clean vehicle tax credits",
+    "summary": "Federal 30D vehicle credit generally unavailable for vehicles acquired after 2025-09-30. Check new amendments separately.",
+    "official": true,
+    "url": "https://www.irs.gov/clean-vehicle-tax-credits",
+    "impact_ko": "미국 IRS에 따르면 2025년 9월 30일 이후 취득 차량에는 연방 신규 친환경차 세액공제(30D)가 적용되지 않습니다. 공제 적용 대상이었던 구매자의 실구매가가 높아지면 Tesla는 가격과 마진 사이에서 조정이 필요할 수 있습니다."
+  },
+  {
+    "category": "EU · 기존 제도",
+    "title": "EU duties on China-built battery electric vehicles",
+    "summary": "The 2024 definitive regulation assigned Tesla Shanghai an individual 7.8% countervailing duty. Check regulatory amendments before treating the rate as current.",
+    "official": true,
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2754/oj",
+    "impact_ko": "EU의 2024년 확정 규정은 Tesla 상하이 생산 전기차에 7.8% 상계관세를 지정했습니다. 해당 차량의 EU 수입원가와 가격 경쟁력에 영향을 줄 수 있으며, 실제 적용 판단에는 최신 개정 확인이 필요합니다."
+  },
+  {
+    "category": "중국 정부 · 기존 제도",
+    "title": "New energy vehicle purchase tax",
+    "summary": "In the published 2026-2027 framework the vehicle purchase tax is halved, with a CNY 15000 passenger-vehicle reduction cap.",
+    "official": true,
+    "url": "https://www.chinatax.gov.cn/eng/c102962/c102967/c102997/c103002/c5246324/content.html",
+    "impact_ko": "중국은 2026~2027년 적격 신에너지차 취득세를 50% 감면하며 승용차당 한도는 1만 5천 위안입니다. 2024~2025년 면제 체계에 비해 구매자 부담이 커질 수 있으므로 현지 수요와 판매 인센티브를 함께 봅니다."
+  },
+  {
+    "category": "미국 통화정책 · 일정",
+    "title": "FOMC meeting calendars",
+    "summary": "Federal Reserve official meeting calendar and policy statements.",
+    "official": true,
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "impact_ko": "연준의 결정과 시장 금리 기대는 자동차 할부금리, 수요, 주식 가치평가에 적용하는 할인율에 영향을 줄 수 있습니다. 발표 시각과 시장의 사전 기대를 함께 확인합니다."
+  }
+]

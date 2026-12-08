@@ -1,0 +1,22 @@
+{
+  "date_kst": "2026-12-05",
+  "status": "partial",
+  "elapsed_seconds": 297.09,
+  "price_symbols": [
+    "TSLA",
+    "^IXIC",
+    "^GSPC"
+  ],
+  "sec_period": "2026-09-30",
+  "news_items": 30,
+  "ranked_sources": 18,
+  "warnings": [
+    "macro 모델 검토 실패",
+    "출처 ID 확인 실패",
+    "모델 본문에 시세·재무 수치가 중복되어 검증 보류"
+  ],
+  "reports": [
+    "2026-12-05.md",
+    "2026-12-05.en.md"
+  ]
+}

@@ -1,0 +1,6 @@
+.venv
+.env
+.git
+reports
+adapters
+__pycache__

@@ -1,0 +1,51 @@
+services:
+  ollama:
+    restart: unless-stopped
+    image: ollama/ollama
+    volumes: [ollama-models:/root/.ollama]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  models:
+    image: ollama/ollama
+    depends_on:
+      ollama: {condition: service_healthy}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - ollama pull qwen3:1.7b && ollama pull qwen3-embedding:0.6b
+  qdrant:
+    restart: unless-stopped
+    image: qdrant/qdrant
+    volumes: [vectors:/qdrant/storage]
+  radar:
+    restart: unless-stopped
+    build: .
+    depends_on:
+      models: {condition: service_completed_successfully}
+      qdrant: {condition: service_started}
+    environment:
+      RADAR_TOKEN: ${RADAR_TOKEN:-}
+      CHAT_URL: ${CHAT_URL:-http://ollama:11434/v1}
+      CHAT_MODEL: ${CHAT_MODEL:-qwen3:1.7b}
+      EMBED_URL: http://ollama:11434/v1
+      QDRANT_URL: http://qdrant:6333
+      REPORT_DIR: /app/reports
+    ports:
+      - "127.0.0.1:8180:8180"
+    volumes: [./reports:/app/reports]
+  vllm:
+    restart: unless-stopped
+    profiles: [gpu]
+    image: vllm/vllm-openai
+    gpus: all
+    ipc: host
+    volumes: [huggingface:/root/.cache/huggingface]
+    command: [--model, Qwen/Qwen3-1.7B, --max-model-len, "8192"]
+volumes:
+  ollama-models:
+  vectors:
+  huggingface:
