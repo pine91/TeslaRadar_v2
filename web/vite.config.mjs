@@ -2,6 +2,14 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        desktop: fileURLToPath(new URL('./index.html', import.meta.url)),
+        mobile: fileURLToPath(new URL('./mobile/index.html', import.meta.url)),
+      },
+    },
+  },
   server: {
     fs: {
       allow: [
@@ -11,3 +19,4 @@ export default defineConfig({
     },
   },
 });
+
