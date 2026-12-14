@@ -1,0 +1,61 @@
+name: Research and replay checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017/tcp
+    env:
+      QT_QPA_PLATFORM: offscreen
+      RADAR_WORKER: ./quote-worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install research and optional replay dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1 libxkbcommon0 libgl1 fonts-noto-cjk
+          python -m pip install -r requirements.txt -r replay/requirements.txt "mongomock>=4.3,<5"
+      - name: Compile C++ and verify Python equivalence
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -O3 native/quotes.cpp -o quote-worker
+          python -m replay.benchmark ./quote-worker
+      - name: Test offline with recorded inputs
+        run: |
+          python -m radar.eval
+          python -m radar.quality
+          python -m unittest discover -s tests -v
+      - name: Round-trip synthetic data and check idempotence in isolated MongoDB
+        env:
+          TESLARADAR_MONGO_URI: mongodb://127.0.0.1:${{ job.services.mongo.ports['27017'] }}
+        run: |
+          python -m replay run --demo 5000 --archive run.h5 --mongo
+          python -m replay run --demo 5000 --mongo
+          python -m replay verify run.h5
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from pymongo import MongoClient
+          from replay.storage import load_hdf
+          _, _, expected = load_hdf(Path("run.h5"))
+          with MongoClient(os.environ["TESLARADAR_MONGO_URI"]) as db:
+              assert db.teslaradar.replays.count_documents({}) == 1
+              assert db.teslaradar.replays.find_one() == expected
+          PY
