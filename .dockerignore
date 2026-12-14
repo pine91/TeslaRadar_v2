@@ -4,3 +4,9 @@
 reports
 adapters
 __pycache__
+tmp
+output
+web
+portfolio
+.pnpm-store
+.env.*
