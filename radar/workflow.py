@@ -313,7 +313,9 @@ async def compose(state: State) -> dict:
     coverage = "\n".join(f"- {warning}" for warning in warnings) or "- 수집 또는 출력 검증 오류가 보고되지 않았습니다."
     return {"warnings": warnings, "original_report": english_report(state, date, original), "report": "\n\n".join([
         f"# TeslaRadar | {date}", window, research_report(state.get("research", {})), market_table(state["market"]), financial_report(state["financials"]),
-        portfolio_report(state["financials"], state["market"]), "\n".join(policies), digest(state["sources"], state["news"], True), draft,
+        portfolio_report(state["financials"], state["market"],
+                         has_consensus=bool(state.get("research", {}).get("surprises"))),
+        "\n".join(policies), digest(state["sources"], state["news"], True), draft,
         "## 자료 수집 및 검증 상태\n\n" + coverage, "## 출처\n\n" + "\n".join(refs),
     ])}
 

@@ -7,7 +7,7 @@ SCENARIOS = (
 )
 
 
-def portfolio_report(financials: dict, market: dict) -> str:
+def portfolio_report(financials: dict, market: dict, *, has_consensus: bool = False) -> str:
     lines = ["## 펀드매니저 관점", ""]
     latest = financials.get("latest") or {}
     metrics = financials.get("metrics", {})
@@ -18,8 +18,10 @@ def portfolio_report(financials: dict, market: dict) -> str:
 
     lines += [
         "### 실적과 시장 기대", "",
-        "전년 동기 비교는 기업의 실적 변화를 보여줍니다. 공시 직전 애널리스트 컨센서스는 "
-        "현재 수집 범위 밖이므로 시장 예상 대비 상회·하회 여부는 판단을 보류합니다.",
+        "전년 동기 비교는 기업의 실적 변화를 보여줍니다. "
+        + ("시장 기대와의 차이는 앞의 ‘공시 전 기대 대비 실제’ 표에 있는 항목에 한해 비교합니다."
+           if has_consensus else
+           "발표 전 예상치와 실제치를 함께 확인하지 못해 시장 기대 대비 상회·하회 판단을 보류합니다."),
         "",
         "### 실적 민감도", "",
     ]
@@ -55,7 +57,7 @@ def portfolio_report(financials: dict, market: dict) -> str:
         "비중 검토에는 현재 TSLA 보유 비중, 벤치마크 비중, 다른 기술주와 겹치는 위험, "
         "펀드의 종목 한도와 거래비용이 필요합니다. 펀드별 입력이 없어 적정 비중 판단을 보류합니다.",
         "",
-        "다음 검토에서는 공시 당시 컨센서스와 실제 실적의 차이, 주가 반응, "
+        "다음 검토에서는 새로 확인된 예상치와 실적의 차이, 주가 반응, "
         "판매량·마진·자본지출 가정을 바꿀 정책 발표를 확인합니다.",
     ]
     return "\n".join(lines)
