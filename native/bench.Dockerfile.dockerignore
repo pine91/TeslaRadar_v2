@@ -1,0 +1,7 @@
+**
+!native/
+!native/quotes.cpp
+!replay/
+!replay/*.py
+**/__pycache__
+**/*.pyc
