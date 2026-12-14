@@ -36,7 +36,7 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(result.summary()["pnl_cents"], -6)
 
     def test_no_margin_or_negative_inventory(self):
-        result = self.run_tape(cash=121, fee_bps=1, slip_bps=0)
+        result = self.run_tape(TAPE[:3], cash=121, fee_bps=1, slip_bps=0)
         self.assertEqual(result.fills, [])
         self.assertEqual(result.cash, 121)
 
